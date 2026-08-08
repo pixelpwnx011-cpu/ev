@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV — Voice Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">EV</div>
+      <div class="brand-text">
+        <div class="name">EV</div>
+        <div class="sub">ENHANCED&nbsp;VOICE&nbsp;·&nbsp;AI&nbsp;ASSISTANT</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+      <div class="status-pill idle" id="statusPill">
+        <div class="status-dot"></div>
+        <span id="statusText">STANDBY</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice" id="setupNotice">
+    EV's AI brain isn't connected yet. Add <code>ANTHROPIC_API_KEY</code> to the server's <code>.env</code> file and restart the server.
+  </div>
+
+  <div class="grid">
+
+    <!-- LEFT: CORE -->
+    <div class="core-col">
+      <div class="reticle-wrap">
+        <svg viewBox="0 0 230 230">
+          <circle class="ring-outer" cx="115" cy="115" r="108"/>
+          <circle class="ring-outer" cx="115" cy="115" r="96"/>
+          <g id="ticks"></g>
+          <circle class="ring-arc" id="arc" cx="115" cy="115" r="102" stroke-dasharray="80 560"/>
+        </svg>
+        <div class="core-btn" id="coreBtn" role="button" tabindex="0" aria-label="Talk to EV">
+          <svg class="mic-icon" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.92V20H9a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2h-2v-2.08A7 7 0 0 0 19 11z"/></svg>
+        </div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="core-caption">
+        <div class="line1" id="coreLine1">TAP THE CORE TO SPEAK</div>
+        <div class="line2" id="coreLine2">or type a command below</div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="switch" id="alwaysOnSwitch"></div>
+        <span>Stay listening after each reply</span>
+      </div>
+
+      <div class="typed-row">
+        <input id="typedInput" type="text" placeholder="Type a command instead…" autocomplete="off">
+        <button id="sendBtn">SEND</button>
+      </div>
+
+      <div class="clock">
+        <span id="clockTime">--:--:--</span>
+        <span id="clockDate">----</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: LOG -->
+    <div class="right-col">
+      <div class="notice" id="unsupportedNotice">
+        Voice recognition isn't available in this browser. Type commands below — replies will still be spoken aloud.
+      </div>
+      <div class="log" id="log"></div>
+      <div class="commands">
+        <div class="cap">Try saying</div>
+        <div class="chip-row" id="chipRow">
+          <button class="chip" data-cmd="What time is it">What time is it</button>
+          <button class="chip" data-cmd="Open YouTube">Open YouTube</button>
+          <button class="chip" data-cmd="Search for the best pizza near me">Search for…</button>
+          <button class="chip" data-cmd="Take a note: buy web fluid">Take a note…</button>
+          <button class="chip" data-cmd="Read my notes">Read my notes</button>
+          <button class="chip" data-cmd="Set a timer for 20 seconds">Set a timer…</button>
+          <button class="chip" data-cmd="Calculate 48 times 12">Calculate 48×12</button>
+          <button class="chip" data-cmd="Call me Pete">Call me…</button>
+          <button class="chip" data-cmd="Tell me a joke">Tell me a joke</button>
+          <button class="chip" data-cmd="What can you do">What can you do</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div class="overlay" id="settingsOverlay">
+  <div class="panel">
+    <div class="panel-head">
+      <span>Voice settings</span>
+      <button class="icon-btn" id="closeSettings">✕</button>
+    </div>
+    <div class="panel-body">
+      <label class="field-label">Voice</label>
+      <select id="voiceSelect"></select>
+
+      <div class="toggle-row" style="margin-top:16px;" id="premiumRow">
+        <div class="switch" id="premiumSwitch"></div>
+        <span>Use premium AI voice (server-configured)</span>
+      </div>
+
+      <label class="field-label" style="margin-top:18px;">Your name</label>
+      <input id="nameInput" type="text" placeholder="e.g. Pete">
+
+      <button class="danger-btn" id="clearAllBtn">Clear notes &amp; reset name</button>
+    </div>
+  </div>
+</div>
+
+<audio id="ttsAudio" style="display:none;"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
